@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "camera": {"source": "0", "mirror_input": false, "max_frame_age_ms": 250},
+  "hand_model": "models/hand_landmarker.task",
+  "min_handedness_score": 0.75,
+  "mode": "manual",
+  "roi": [0.0, 0.0, 1.0, 1.0],
+  "recorder": {
+    "min_points": 12,
+    "min_duration_ms": 250,
+    "max_duration_ms": 10000,
+    "max_hand_gap_ms": 500,
+    "min_extent": 0.04,
+    "min_path": 0.08,
+    "max_jump": 0.15,
+    "smooth_alpha": 0.45
+  },
+  "gestures": {"start_hold_ms": 350, "finish_hold_ms": 600, "reset_hold_ms": 350}
+}

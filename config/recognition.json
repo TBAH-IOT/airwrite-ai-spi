@@ -1,0 +1,41 @@
+{
+  "capture_config": "config/collection.json",
+  "port": 8766,
+  "device": "cpu",
+  "threads": 2,
+  "evaluation_directory": "data/live_eval",
+  "primary_model": "personalized_v5",
+  "spi": {
+    "enabled": true,
+    "mode": "dry_run",
+    "config": "config/reference.json",
+    "journal_directory": "runs/spi"
+  },
+  "handsfree": {
+    "reset_hold_ms": 400,
+    "start_hold_ms": 350,
+    "resume_hold_ms": 120,
+    "finish_hold_ms": 600,
+    "cancel_hold_ms": 700,
+    "next_hold_ms": 800,
+    "review_min_ms": 1200,
+    "feedback_hold_ms": 1000,
+    "max_frame_gap_ms": 250,
+    "direct_start_hold_ms": 650,
+    "start_radius": 0.04,
+    "pose_grace_ms": 180,
+    "tracking_bridge_ms": 240,
+    "tracking_bridge_distance": 0.1,
+    "control_grace_ms": 180
+  },
+  "models": [
+    {
+      "id": "personalized_v5",
+      "name": "UNKNOWN v5 · S/G học mở rộng",
+      "description": "Học S/G và OTHER cân bằng nguồn; giữ kiểm tra hình lạ và ngưỡng chấp nhận",
+      "checkpoint": "models/experiments/personalized_v5/classifier.pt",
+      "calibration": "models/experiments/personalized_v5/calibration.json"
+    }
+  ],
+  "recognition_min_points": 8
+}

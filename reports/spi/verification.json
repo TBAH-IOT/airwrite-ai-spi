@@ -1,0 +1,95 @@
+{
+  "schema": "airwrite-spi-verification-v1",
+  "version": "0.10.0",
+  "verified_at_utc": "2026-12-13T06:22:27.158862+00:00",
+  "python_tests": {
+    "passed": 208,
+    "failures": 0,
+    "errors": 0
+  },
+  "javascript_syntax": "passed",
+  "python_compile": "passed",
+  "model_integration": {
+    "four_known_dispatches": true,
+    "duplicates_blocked": true,
+    "single_line_rejected": true,
+    "binary_two_bytes": true,
+    "data_unchanged": true
+  },
+  "original_camera_files": 800,
+  "original_camera_digest": "fe1f2a523c30a284c7b10e39967bffed99776f715611c9702b1c944fb0d7950b",
+  "checkpoint_sha256": {
+    "unknown_v2": "08774aeaca2ef6fb18ecf4c8d2dec236c7ead153e8a7f4e3b52fab541608f61b",
+    "original": "93ea47b8ec334dce178442d892a05da4e3e91a1e4ccc8c67d00bdca20720d94e"
+  },
+  "http_status": 200,
+  "browser_ui_spi_panel": "previous UI verification; v0.10.0 checked through HTTP/assets, new camera trial pending",
+  "browser_console_errors": null,
+  "physical_hardware_tested": false,
+  "receiver_firmware_implemented": false,
+  "runtime_mode": "dry_run",
+  "hardware_locks": {
+    "deployment_confirmed": false,
+    "hardware_confirmed": false,
+    "mapping_confirmed": false,
+    "control_codes_confirmed": false
+  },
+  "limitations": [
+    "Personal S/G examples are training fit checks; only one latest S diagnostic is held out",
+    "Validation includes synthetic sparse writing; no new independent camera population accuracy measured",
+    "The stricter support gate still rejects valid public styles (204/400 correct accepts)",
+    "Finite diagnostics do not prove rejection of arbitrary unknowns; polygon/spiral families were trained after diagnostic failures",
+    "ONNX/TensorRT export must include CNN, personal RBF, S/G/OTHER head and support rejection",
+    "STM32 firmware and physical SPI remain untested"
+  ],
+  "primary_model": "personalized_v5",
+  "primary_checkpoint_sha256": "c331363a3273d9227d5f336bc60a9976f5afd9a62550310c35451dcbb4e23fe1",
+  "personal_training_examples": 22,
+  "personal_examples_are_not_independent_test": true,
+  "unknown_regression": {
+    "previous_reported_rejected": 6,
+    "previous_reported_total": 6,
+    "synthetic_total": 560,
+    "synthetic_false_accept": 0,
+    "public_unknown_test_total": 100,
+    "public_unknown_false_accept": 0
+  },
+  "known_regression": {
+    "old_camera_correct_accept": 80,
+    "old_camera_total": 80,
+    "S_old_camera_correct_accept": 20,
+    "G_old_camera_correct_accept": 20,
+    "public_correct_accept": 204,
+    "public_total": 400,
+    "camera_plus_sparse_validation_correct_accept": 215,
+    "camera_plus_sparse_validation_total": 240
+  },
+  "personal_training_fit": {
+    "correct_accept": 22,
+    "total": 22
+  },
+  "recognition_min_points": 8,
+  "collector_min_points": 12,
+  "heldout_camera_diagnostic": {
+    "expected": "S",
+    "training_member": false,
+    "used_for_threshold_selection": false,
+    "accepted_correctly": true,
+    "score": 0.9522250890731812,
+    "scope": "One diagnostic example, previously checked on a candidate; not a new-user accuracy estimate."
+  },
+  "quality_replay": {
+    "eleven_point_S_reaches_model": true,
+    "accepted_correctly": true,
+    "raw_replay_raster_matches_archived": true,
+    "is_new_camera_trial": false
+  },
+  "http_version": "0.10.0",
+  "http_single_primary_verified": true,
+  "release_package": {
+    "files": 119,
+    "clean_snapshot_tests_passed": 208,
+    "included_classifier": "personalized_v5",
+    "data_and_runtime_logs_included": false
+  }
+}

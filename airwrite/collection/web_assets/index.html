@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Thu chữ viết trên không bằng camera, lưu dữ liệu trên máy của bạn.">
+  <title>AirWrite · Thu dữ liệu</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AirWrite trang thu dữ liệu"><span class="brand-mark">a<span>∿</span></span>AirWrite<span class="brand-sub">COLLECTOR</span></a>
+    <span class="local-badge">Chạy cục bộ trên máy bạn</span>
+  </header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">BỘ DỮ LIỆU CỦA NHÓM</p><h1>Viết trên không. Lưu thành dữ liệu.</h1><p class="subtitle">Giơ tay phải, viết từng chữ, xem lại rồi lưu mẫu đúng.</p></div><div class="public-summary"><strong id="publicCount">5.000</strong><span>ảnh Kaggle đã chuẩn bị<br>S · G · R · T · UNKNOWN</span></div></div>
+    <section class="session card" aria-label="Thiết lập phiên thu">
+      <div class="field"><label for="writer">Người viết</label><input id="writer" value="member01" maxlength="64" autocomplete="off" spellcheck="false"><small>Mã không dấu, ví dụ minh_01</small></div>
+      <div class="field"><label for="session">Buổi thu</label><input id="session" value="day01" maxlength="64" autocomplete="off" spellcheck="false"><small>Đổi mã khi bắt đầu buổi mới</small></div>
+      <div class="field"><label for="mode">Cách điều khiển</label><select id="mode"><option value="manual">Phím / nút bấm</option><option value="gesture">Cử chỉ bàn tay</option></select><small>Khuyên dùng phím khi thu dữ liệu</small></div>
+      <div class="session-actions"><label class="check"><input type="checkbox" id="mirror" checked>Hiển thị như gương</label><button id="applyProfile" class="button secondary">Áp dụng phiên</button></div>
+    </section>
+    <section class="workspace">
+      <div class="camera-column">
+        <div class="card camera-card">
+          <div class="card-heading"><div><h2>Khung camera</h2><p id="handStatus">Chưa bật camera</p></div><span id="stateBadge" class="state-badge">Sẵn sàng</span></div>
+          <div class="video-stage" id="videoStage">
+            <video id="video" autoplay playsinline muted></video><canvas id="overlay"></canvas>
+            <div id="cameraEmpty" class="camera-empty"><div class="camera-icon" aria-hidden="true">◉</div><h3>Sẵn sàng để viết chữ đầu tiên?</h3><p>Bật camera và để một người trong khung.<br>Đầu ngón trỏ tay phải sẽ là đầu bút của bạn.</p><button id="enableCameraLarge" class="button primary">Bật camera</button><small>Trình duyệt sẽ hỏi quyền dùng camera.</small></div>
+            <div class="camera-pill" id="cameraPill" hidden><span class="live-dot"></span><span id="fps">Camera đang bật</span></div>
+          </div>
+          <div class="camera-toolbar"><select id="cameraDevice" aria-label="Chọn camera"><option value="">Camera mặc định</option></select><button id="cameraButton" class="button secondary">Bật camera</button><span class="camera-note">Chỉ lưu ảnh nét chữ</span></div>
+        </div>
+        <div class="controls card">
+          <div id="notice" class="notice" role="status" aria-live="polite">Bật camera, đưa tay phải vào khung rồi bắt đầu.</div>
+          <div class="control-buttons"><button id="startButton" class="button primary" disabled>Bắt đầu viết <kbd>Space</kbd></button><button id="finishButton" class="button secondary" disabled>Xem lại <kbd>Enter</kbd></button><button id="discardButton" class="button ghost" disabled>Bỏ mẫu <kbd>R</kbd></button></div>
+          <p id="controlHint" class="control-hint">Space: bắt đầu, nhấc bút hoặc vẽ tiếp. Enter: kết thúc chữ. Y: lưu mẫu đang xem.</p>
+        </div>
+      </div>
+      <aside class="sample-column">
+        <section class="card label-card"><h2>Chữ đang thu</h2><div class="labels" id="labelButtons"><button data-label="S" class="label-button selected" aria-pressed="true">S<kbd>1</kbd></button><button data-label="G" class="label-button" aria-pressed="false">G<kbd>2</kbd></button><button data-label="R" class="label-button" aria-pressed="false">R<kbd>3</kbd></button><button data-label="T" class="label-button" aria-pressed="false">T<kbd>4</kbd></button><button data-label="UNKNOWN" class="label-button unknown" aria-pressed="false">UNKNOWN<kbd>5</kbd></button></div><p id="labelHint">Viết đúng chữ S. Chỉ đổi nhãn khi chưa bắt đầu mẫu mới.</p></section>
+        <section class="card preview-card"><div class="card-heading"><h2>Mẫu sẽ lưu</h2><span id="qualityBadge" class="quality-badge">Chờ nét vẽ</span></div><div class="glyph-stage"><canvas id="glyphCanvas" width="224" height="224"></canvas><img id="reviewImage" alt="Ảnh chữ hoàn chỉnh sẽ được lưu" hidden><span id="glyphPlaceholder">Nét viết sẽ hiện ở đây</span></div><div id="qualityDetail" class="quality-detail">Ảnh 224 × 224, nét trắng, nền đen.</div><button id="saveButton" class="button save" disabled>Lưu mẫu <kbd>Y</kbd></button></section>
+        <section class="card counts-card"><h2>Đã lưu trong phiên này</h2><div id="counts" class="counts"></div><p class="counts-help">Mỗi lần viết hoàn chỉnh là một mẫu độc lập.</p></section>
+      </aside>
+    </section>
+    <section class="guide card"><div><span class="guide-number">1</span><p><strong>Bắt đầu tại điểm đầu nét</strong><br>Giữ đầu ngón trỏ trong khung và nhấn Space.</p></div><div><span class="guide-number">2</span><p><strong>Nhấc bút giữa hai nét</strong><br>Space để nhấc bút, di chuyển, Space để vẽ tiếp.</p></div><div><span class="guide-number">3</span><p><strong>Xem lại rồi mới lưu</strong><br>Enter để kết thúc. Y nếu đúng chữ; R để làm lại.</p></div></section>
+    <footer>Lưu tại <code>data/raw/&lt;lớp&gt;/</code> trong dự án AirWrite. Ảnh camera chỉ xử lý trên máy này.</footer>
+  </main>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

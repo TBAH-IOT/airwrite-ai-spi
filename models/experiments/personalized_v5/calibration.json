@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "c331363a3273d9227d5f336bc60a9976f5afd9a62550310c35451dcbb4e23fe1",
+  "threshold": 0.95,
+  "margin": 0.9,
+  "deployment_confirmed": false,
+  "air_unknown_validation_samples": 0,
+  "scope": [
+    "personalized-development",
+    "prototype-support-validation"
+  ],
+  "personal_training_samples": 22,
+  "personal_samples_used_for_validation": false,
+  "metric_ratio": 1.0,
+  "validation_metrics": {
+    "known": 720,
+    "unknown": 556,
+    "known_correct_accept": 454,
+    "known_wrong_accept": 0,
+    "unknown_false_accept": 0,
+    "camera_correct_accept": 215,
+    "camera_total": 240
+  },
+  "policy": "Frozen parent CNN; local S/G regions fit from approved train examples; metric rejection chosen to have zero empirical validation unknown acceptance. Not an open-world guarantee."
+}

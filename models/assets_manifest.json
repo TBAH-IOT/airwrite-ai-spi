@@ -1,0 +1,35 @@
+{
+  "schema": "airwrite-model-assets-v1",
+  "primary_model": "personalized_v5",
+  "assets": [
+    {
+      "path": "models/experiments/personalized_v5/calibration.json",
+      "bytes": 809,
+      "sha256": "23b6a6e6507aee9ae434da701f8d2fff083e26c08cc9ab7fc30430b314c916ab",
+      "normalization": "lf",
+      "included_in_git": true
+    },
+    {
+      "path": "models/experiments/personalized_v5/classifier.pt",
+      "bytes": 11044544,
+      "sha256": "c331363a3273d9227d5f336bc60a9976f5afd9a62550310c35451dcbb4e23fe1",
+      "normalization": "none",
+      "included_in_git": true
+    },
+    {
+      "path": "models/hand_landmarker.task",
+      "bytes": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "normalization": "none",
+      "included_in_git": false,
+      "source_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+    },
+    {
+      "path": "models/inference_config.json",
+      "bytes": 1257,
+      "sha256": "b214f0c648e119002c644dd132d1a974e2722b4a4e80f154ce823dba7841d28f",
+      "normalization": "lf",
+      "included_in_git": true
+    }
+  ]
+}

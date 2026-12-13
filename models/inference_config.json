@@ -1,0 +1,45 @@
+{
+  "architecture": "torchvision.models.mobilenet_v3_small",
+  "classes": [
+    "S",
+    "G",
+    "R",
+    "T",
+    "UNKNOWN"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "input_channels": 3,
+  "source_image_mode": "L repeated to RGB",
+  "background": 0,
+  "foreground": 255,
+  "preserve_full_glyph": true,
+  "horizontal_flip": false,
+  "scale_to_0_1": true,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "render_version": "white-stroke-black-v1",
+  "threshold": 0.95,
+  "top_two_margin": 0.9,
+  "checkpoint_sha256": "c331363a3273d9227d5f336bc60a9976f5afd9a62550310c35451dcbb4e23fe1",
+  "scope": "personalized-development-unknown-support",
+  "air_unknown_rejection_measured": false,
+  "primary_model": "personalized_v5",
+  "checkpoint": "models/experiments/personalized_v5/classifier.pt",
+  "calibration": "models/experiments/personalized_v5/calibration.json",
+  "personal_layer": "personal-rbf-support-v1",
+  "inference_entrypoint": "airwrite.model:Classifier",
+  "export_note": "Export must include CNN, personal RBF, learned S/G/OTHER head and support rejection; model.model alone is not the full decision engine.",
+  "personal_aggregation": "max_per_class",
+  "sg_specialist": "sg-other-head-v1"
+}
